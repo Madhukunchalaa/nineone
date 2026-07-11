@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nine One — Considered Menswear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE8DE;
+    --paper-2:#E4DED2;
+    --card:#F4F1EA;
+    --ink:#16191C;
+    --ink-soft:#6B6B63;
+    --accent:#7A3B3B;
+    --hairline:rgba(22,25,28,.14);
+    --display:'Archivo',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.drawer-open{overflow:hidden}
+  ::selection{background:var(--accent);color:var(--paper)}
+  img{display:block;max-width:100%}
+  .mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(237,232,222,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--display);font-weight:800;font-size:1.32rem;letter-spacing:.06em;line-height:1;text-decoration:none;color:var(--ink);display:flex;align-items:center}
+  .brand span{color:var(--accent)}
+  .brand-logo-svg{height:56px;width:56px;margin:0;overflow:visible;color:var(--ink);display:inline-block}
+  .brand-logo-svg .draw{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .brand-logo-svg .draw.thin{stroke-width:1.1}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;position:relative;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .nav-links a:hover::after{width:100%}
+  
+  /* Stylish Bag Button */
+  .cart{border:none;padding:4px 0;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .cart:hover{background:none;color:var(--accent)!important}
+  .cart::after{display:none!important}
+  .cart-badge{background:var(--ink);color:var(--paper);font-size:.58rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;transition:transform .3s cubic-bezier(.34,1.56,0.64,1), background-color .3s}
+  .cart-badge.pulse{transform:scale(1.25);background:var(--accent)}
+  
+  .menu-btn{display:none;background:none;border:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+
+  /* HERO */
+  .hero{padding:76px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero-eyebrow{color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+  .hero-eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,6vw,5rem);line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{max-width:46ch;margin:28px 0 36px;font-size:1.05rem;color:var(--ink)}
+  .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;padding:15px 26px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:none;transition:.3s cubic-bezier(.2,.7,.2,1);color:var(--ink);display:inline-block;text-align:center}
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn-solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .scroll-hint{margin-top:40px;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+  .scroll-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+
+  .hero-figure{position:relative;padding:56px 40px;height:100%;min-height:380px;display:flex;justify-content:center;align-items:center}
+  .hero-figure .plate-label{position:absolute;top:0;left:0;color:var(--ink-soft);font-size:.62rem}
+  .hero-figure .plate-label-r{position:absolute;bottom:0;right:0;color:var(--ink-soft);font-size:.62rem;text-align:right}
+  .hero-figure svg{width:100%;max-width:240px;height:auto;overflow:visible}
+  
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--hairline) 1px,transparent 1px),linear-gradient(90deg,var(--hairline) 1px,transparent 1px);background-size:28px 28px;opacity:.5;mask-image:radial-gradient(circle at center,#000 40%,transparent 78%);-webkit-mask-image:radial-gradient(circle at center,#000 40%,transparent 78%);pointer-events:none}
+  .draw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .draw.thin{stroke-width:1.1}
+
+  /* MARQUEE */
+  .marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;margin-top:20px}
+  .marquee-track{display:flex;white-space:nowrap;width:max-content;animation:scroll 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px}
+  .marquee-track span::after{content:"✦";color:var(--accent);font-size:.66rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* COLLECTION */
+  section{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:20px;margin-bottom:32px;gap:24px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.01em;text-transform:uppercase;line-height:.95}
+  .sec-head .mono{color:var(--ink-soft)}
+
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .filters button{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--hairline);background:none;color:var(--ink-soft);cursor:pointer;transition:.25s}
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 34px;min-height:320px}
+  .product{background:transparent;display:flex;flex-direction:column;transition:transform .35s ease}
+  .product-img{aspect-ratio:4/5;background:transparent;overflow:visible;position:relative;display:flex;align-items:center;justify-content:center}
+  .product-img img{width:100%;height:100%;object-fit:contain;padding:12px;mix-blend-mode:multiply;filter:drop-shadow(0 12px 20px rgba(22,25,28,.07));transition:opacity .8s ease, transform .8s cubic-bezier(.175,0.885,0.32,1.25), filter .8s ease;opacity:0;transform:scale(0.85);z-index:2}
+  .mini-garment{position:absolute;width:54%;height:54%;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;overflow:visible;pointer-events:none;opacity:1;transition:opacity .6s ease, transform .6s ease;color:var(--ink)}
+  
+  .product.revealed .product-img img{opacity:1;transform:scale(1)}
+  .product.revealed:hover .product-img img{transform:translateY(-14px) scale(1.03);filter:drop-shadow(0 26px 32px rgba(22,25,28,.14))}
+  .product.revealed .mini-garment{opacity:0;transform:translate(-50%,-50%) scale(0.85)}
+  .product-meta{padding:18px 0 0;display:flex;flex-direction:column;gap:6px;flex:1}
+  .product-meta .cat{color:var(--accent)}
+  .product-meta h3{font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.25;letter-spacing:-.01em;min-height:2.5em}
+  .product-row{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .product .price{font-family:var(--mono);font-size:.9rem;font-weight:500}
+  
+  /* Stylish Add-to-Cart Button */
+  .add-btn{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;position:relative;overflow:hidden;transition:color .3s ease, border-color .3s;z-index:1;white-space:nowrap}
+  .add-btn::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+  .add-btn:hover{color:var(--paper)}
+  .add-btn:hover::before{transform:scaleX(1);transform-origin:left}
+  .add-btn.done{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .add-btn.done::before{display:none}
+
+  /* skeleton */
+  .skel{background:transparent}
+  .skel .sk-img{aspect-ratio:4/5;background:linear-gradient(100deg,var(--paper-2) 30%,#efe9df 50%,var(--paper-2) 70%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+  .skel .sk-lines{padding:20px 0;display:flex;flex-direction:column;gap:10px}
+  .skel .sk-lines div{height:11px;background:var(--paper-2);border-radius:2px}
+  .skel .sk-lines div:nth-child(1){width:35%}
+  .skel .sk-lines div:nth-child(2){width:80%}
+  .skel .sk-lines div:nth-child(3){width:50%}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  .grid-note{grid-column:1/-1;background:transparent;padding:16px 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+
+  /* fallback drawn cards */
+  .product.fallback .product-img{padding:0}
+  .product.fallback .product-img svg{height:78%;width:auto}
+
+  /* CART DRAWER */
+  .cart-overlay{position:fixed;inset:0;background:rgba(22,25,28,.4);backdrop-filter:blur(4px);z-index:150;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .cart-overlay.open{opacity:1;pointer-events:all}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--paper);border-left:1px solid var(--hairline);z-index:200;transform:translate3d(100%,0,0);transition:transform .5s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+  .cart-drawer.open{transform:translate3d(0,0,0)}
+  .drawer-header{display:flex;align-items:center;justify-content:space-between;padding:24px 32px;border-bottom:1px solid var(--hairline)}
+  .close-drawer{background:none;border:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+  .close-drawer:hover{color:var(--accent)}
+  .drawer-items{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:20px}
+  .drawer-item{display:flex;gap:16px;align-items:center;border-bottom:1px solid rgba(22,25,28,.06);padding-bottom:20px}
+  .drawer-item img{width:64px;height:80px;object-fit:contain;background:#fff;border:1px solid var(--hairline);padding:4px}
+  .drawer-item-meta{flex:1;display:flex;flex-direction:column;gap:4px}
+  .drawer-item-meta h4{font-family:var(--display);font-size:.9rem;font-weight:600}
+  .drawer-item-meta .price{font-family:var(--mono);font-size:.8rem}
+  .drawer-item-qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .qty-btn{background:none;border:1px solid var(--hairline);width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.65rem;cursor:pointer}
+  .qty-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .qty-val{font-family:var(--mono);font-size:.7rem}
+  .remove-item{background:none;border:none;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;margin-top:auto;text-align:right}
+  .remove-item:hover{color:var(--accent)}
+  .drawer-footer{padding:24px 32px;border-top:1px solid var(--hairline);background:var(--card)}
+  .drawer-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-family:var(--display);font-size:1.05rem;font-weight:600}
+  .drawer-subtotal .price{font-family:var(--mono);font-size:1rem}
+  .checkout-btn{width:100%;text-align:center}
+
+  /* MANIFESTO */
+  .manifesto{background:var(--paper);color:var(--ink);position:relative;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);overflow:hidden;padding:120px 0}
+  .manifesto .wrap{position:relative;z-index:2;display:flex;flex-direction:column;gap:76px}
+  
+  .atelier-header{background:var(--card);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:1.25fr 0.75fr;gap:68px;padding:80px clamp(32px, 8vw, 120px);width:100%;position:relative}
+  .atelier-header::before{content:"[ATELIER SPECIFICATION SHEET // DOC. 02]";position:absolute;top:20px;left:clamp(32px, 8vw, 120px);font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;color:var(--accent)}
+  
+  .atelier-header-left{border-right:1px solid var(--hairline);padding-right:68px;display:flex;flex-direction:column;justify-content:center}
+  .atelier-header-left .mono{color:var(--ink-soft);font-size:.62rem;letter-spacing:.12em;margin-bottom:18px}
+  .atelier-header-left h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+  .atelier-header-left h2 em{font-style:normal;color:var(--accent)}
+  .atelier-header-left p{color:var(--ink-soft);margin-top:22px;max-width:48ch;font-size:.95rem;line-height:1.6}
+
+  .atelier-header-right{position:relative;display:flex;justify-content:center;align-items:center;padding:12px 0}
+  .atelier-header-right .plate-label{position:absolute;top:0;left:0;color:var(--ink-soft);font-size:.54rem;letter-spacing:.08em}
+  .atelier-header-right .plate-label-r{position:absolute;top:0;right:0;color:var(--ink-soft);font-size:.54rem;letter-spacing:.08em}
+  .atelier-header-right svg{width:100%;max-width:180px;height:auto;overflow:visible;margin-top:16px}
+
+  .atelier-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:68px;align-items:center}
+  
+  /* 3D Blueprint Carousel */
+  .carousel-3d-container{position:relative;display:flex;justify-content:center;align-items:center;height:420px;perspective:1000px;overflow:visible}
+  .carousel-3d{width:220px;height:310px;position:relative;transform-style:preserve-3d;animation:spin3D 18s linear infinite}
+  .carousel-3d-container:hover .carousel-3d{animation-play-state:paused}
+  
+  .blueprint-card{position:absolute;inset:0;background:var(--card);border:1px solid var(--hairline);padding:44px 24px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 12px 30px rgba(22,25,28,.04);transition:border-color .3s}
+  .blueprint-card:hover{border-color:var(--ink)}
+  
+  .blueprint-card .plate-label{position:absolute;top:14px;left:18px;color:var(--ink-soft);font-size:.56rem}
+  .blueprint-card .plate-label-r{position:absolute;top:14px;right:18px;color:var(--ink-soft);font-size:.56rem}
+  .blueprint-card svg{width:100%;max-width:145px;height:auto;overflow:visible;margin-top:14px}
+  
+  /* Absolute HTML blueprint labels */
+  .blueprint-tag{position:absolute;font-family:var(--mono);font-size:.54rem;letter-spacing:.08em;color:var(--accent);background:var(--card);padding:2px 6px;z-index:2}
+  .blueprint-tag.tag-y{left:4px;top:54%;transform:rotate(-90deg) translateY(-50%);transform-origin:center}
+  .blueprint-tag.tag-x{bottom:12px;left:50%;transform:translateX(-50%)}
+  
+  @keyframes spin3D{
+    0%{transform:rotateY(0deg)}
+    100%{transform:rotateY(360deg)}
+  }
+  
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .stats .stat{background:var(--card);border:1px solid var(--hairline);padding:28px 32px;position:relative;display:flex;flex-direction:column;gap:12px;transition:border-color .3s, transform .3s;text-align:left}
+  .stats .stat:hover{border-color:var(--ink);transform:translateY(-4px)}
+  .stat::before{content:attr(data-spec);font-family:var(--mono);font-size:.56rem;color:var(--accent);letter-spacing:.12em}
+  .stat .num{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--ink)}
+  .stat .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+
+  /* SIGNUP */
+  .signup{position:relative;border-bottom:1px solid var(--hairline);padding:120px 0;background:var(--paper);overflow:hidden}
+  
+  /* EDITORIAL BANNER */
+  .editorial-banner{height:100vh;width:100%;position:relative;display:flex;align-items:center;justify-content:center;background-image:linear-gradient(rgba(22,25,28,0.2), rgba(22,25,28,0.45)), url('editorial.png');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;text-align:center;color:var(--paper);overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .editorial-content{z-index:2;max-width:800px;padding:0 32px}
+  .editorial-content .mono{color:var(--paper);opacity:.8;letter-spacing:.16em;margin-bottom:22px}
+  .editorial-content h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.02;text-transform:uppercase;letter-spacing:-.02em}
+  .signup .wrap{position:relative;z-index:2;max-width:680px}
+  .signup-box{border:1px solid var(--ink);padding:68px 52px;background:var(--card);position:relative;text-align:center}
+  .signup-box::before{content:"[ATELIER REGISTRATION REGISTER]";position:absolute;top:14px;left:18px;font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;color:var(--ink-soft)}
+  .signup h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin-bottom:18px}
+  .signup p{color:var(--ink-soft);margin:0 auto 34px;max-width:42ch;font-size:.95rem;line-height:1.6}
+  .signup-form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--ink);background:var(--paper)}
+  .signup-form input{flex:1;border:none;background:none;padding:16px 18px;font-family:var(--mono);font-size:.78rem;color:var(--ink);outline:none}
+  .signup-form input::placeholder{color:var(--ink-soft)}
+  .signup-form button{border:none;background:var(--ink);color:var(--paper);padding:0 28px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+  .signup-form button:hover{background:var(--accent)}
+  footer{border-top:1px solid var(--ink);padding:38px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  footer .brand{font-size:1.14rem}
+  footer .foot-links{display:flex;gap:26px}
+  footer .foot-links a{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none}
+  footer .foot-links a:hover{color:var(--accent)}
+  footer .copy{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--ink-soft)}
+
+  /* toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;z-index:250;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast b{color:var(--accent)}
+
+  /* MOBILE HEADER & BOTTOM NAV BAR STYLE */
+  .mobile-cart-btn{display:none;align-items:center;gap:4px;cursor:pointer;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:8px 0;border:none;background:none;transition:background .2s}
+  .mobile-cart-btn:active{transform:scale(.95)}
+  .mobile-cart-btn .cart-badge{background:var(--accent);color:var(--paper);font-size:.56rem;padding:1px 5px;border-radius:10px;font-weight:700}
+
+  .mobile-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:var(--paper);border-top:1px solid var(--ink);display:none;grid-template-columns:repeat(4,1fr);align-items:center;z-index:200;padding-top:4px;padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));box-shadow:0 -4px 20px rgba(22,25,28,.04)}
+  .mobile-bottom-nav .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-soft);text-decoration:none;font-family:var(--mono);font-size:.54rem;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;height:100%;transition:color .2s, transform .1s}
+  .mobile-bottom-nav .nav-item:active{transform:scale(.94)}
+  .mobile-bottom-nav .nav-item svg{width:18px;height:18px}
+  .mobile-bottom-nav .nav-item.active, .mobile-bottom-nav .nav-item:hover{color:var(--ink)}
+  
+  .mobile-cart-badge{position:absolute;top:-4px;right:-8px;background:var(--accent);color:var(--paper);font-size:.5rem;font-weight:700;padding:1px 4px;border-radius:10px;line-height:1;min-width:14px;text-align:center}
+
+  /* Touch feedbacks */
+  .add-btn:active, .btn:active, .qty-btn:active, .checkout-btn:active, .menu-btn:active{transform:scale(0.96);opacity:0.9}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+    nav .brand{grid-column:2;justify-self:center}
+    .menu-btn{grid-column:1;justify-self:start;margin:0;display:block;border:none;background:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:8px 0;outline:none}
+    .mobile-cart-btn{display:flex;grid-column:3;justify-self:end}
+    .hero .wrap{grid-template-columns:1fr;gap:8px}
+    .hero-figure{order:-1;max-width:260px;margin:0 auto 8px}
+    .atelier-header{grid-template-columns:1fr;gap:34px;padding:44px 28px}
+    .atelier-header-left{border-right:none;border-bottom:1px solid var(--hairline);padding-right:0;padding-bottom:34px;text-align:center}
+    .atelier-header-right{margin:20px auto 0;width:100%;max-width:220px}
+    .atelier-grid{grid-template-columns:1fr;gap:38px}
+    .carousel-3d-container{height:360px}
+    .carousel-3d{width:180px;height:260px}
+    .blueprint-card svg{max-width:115px}
+    .collection-grid{grid-template-columns:repeat(2,1fr)}
+    .editorial-banner{height:75vh;background-attachment:scroll}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--ink);padding:24px 32px;gap:22px}
+  }
+  @media(max-width:767px){
+    body{padding-bottom:72px}
+    .mobile-bottom-nav{display:grid}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .collection-grid{grid-template-columns:1fr}
+    .signup-form{flex-direction:column}
+    section{padding:68px 0}
+    .cart-drawer{width:100%!important;max-width:100%!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .draw{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <button class="menu-btn" id="menuBtn">Menu</button>
+    <a href="#" class="brand">
+      <svg viewBox="0 0 40 40" class="brand-logo-svg" data-logo-svg>
+        <!-- The Needle (1) -->
+        <path class="draw" d="M28 8 L28 32" />
+        <!-- Needle eye visual cutout -->
+        <path class="draw thin" d="M28 12 L28 16" style="stroke: var(--paper); stroke-width: 1.2;" />
+        <!-- The Thread (9) passing through the needle eye -->
+        <path class="draw" d="M20 32 L20 16 C20 11.5, 12 11.5, 12 16 C12 20.5, 20 20.5, 20 16 L28 16" />
+      </svg>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#collection">Collection</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#signup">Journal</a>
+      <div class="cart" id="bagBtn">
+        <span class="mono">Bag</span>
+        <span class="cart-badge" id="bagBadge">0</span>
+      </div>
+    </div>
+    <div class="mobile-cart-btn" id="mobileHeaderBagBtn">
+      <span class="mono">Bag</span>
+      <span class="cart-badge" id="mobileHeaderBagBadge">0</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-eyebrow mono">Nine One — FW/26</div>
+      <h1>Menswear,<br>reduced to<br>the <em>essential.</em></h1>
+      <p class="hero-sub">A tight edit of shirts, footwear and accessories — considered cuts, honest materials, nothing you'll retire by spring. Built to be worn hard and kept longer.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-solid">Shop the collection</a>
+        <a href="#atelier" class="btn btn-ghost">Our making</a>
+      </div>
+      <div class="scroll-hint"><span class="dot"></span>Scroll to browse</div>
+    </div>
+    <div class="hero-figure reveal">
+      <div class="grid-bg"></div>
+      <div class="plate-label mono">Fig. 00 — House Coat</div>
+      <div class="plate-label-r mono">Wool melton</div>
+      <svg viewBox="0 0 200 280" data-garment>
+        <path class="draw" d="M84 30 C92 26 108 26 116 30" />
+        <path class="draw" d="M84 30 L74 46 L100 58 L100 40 Z" />
+        <path class="draw" d="M116 30 L126 46 L100 58 L100 40 Z" />
+        <path class="draw" d="M84 30 L38 66 M116 30 L162 66" />
+        <path class="draw" d="M38 66 L30 150 L58 152 L52 78" />
+        <path class="draw" d="M162 66 L170 150 L142 152 L148 78" />
+        <path class="draw" d="M38 66 L40 240 L160 240 L162 66" />
+        <path class="draw thin" d="M100 40 L100 236" />
+        <circle class="draw thin" cx="100" cy="86" r="2.6" />
+        <circle class="draw thin" cx="100" cy="118" r="2.6" />
+        <circle class="draw thin" cx="100" cy="150" r="2.6" />
+        <circle class="draw thin" cx="100" cy="182" r="2.6" />
+        <path class="draw thin" d="M18 66 L18 240" style="stroke-dasharray: 2,2;" />
+        <path class="draw thin" d="M14 66 L22 66 M14 240 L22 240" />
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Free shipping over ₹5,000</span><span>Natural materials</span><span>Repaired, not replaced</span><span>Ships from Hyderabad</span><span>No logos</span>
+    <span>Free shipping over ₹5,000</span><span>Natural materials</span><span>Repaired, not replaced</span><span>Ships from Hyderabad</span><span>No logos</span>
+  </div>
+</div>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The Collection</h2>
+      <div class="mono">Men's — Fall/Winter 26</div>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button data-cat="all" class="active">All</button>
+      <button data-cat="mens-shirts">Shirts</button>
+      <button data-cat="mens-shoes">Footwear</button>
+      <button data-cat="mens-watches">Watches</button>
+    </div>
+    <div class="collection-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="manifesto" id="atelier">
+  <div class="grid-bg"></div>
+  
+  <!-- Full Screen Banner Header -->
+  <div class="atelier-header reveal">
+    <div class="atelier-header-left">
+      <div class="mono">The making</div>
+      <h2>We draw each piece before we cut it.<br>If a garment can't be justified <em>on paper,</em> it doesn't get made.</h2>
+      <p>Nine One exists against the churn — one small collection a season, made from materials we can trace, priced honestly, and mended for free for as long as you own it.</p>
+    </div>
+    <div class="atelier-header-right">
+      <div class="plate-label mono">Fig. 04 — Form Silhouette</div>
+      <div class="plate-label-r mono">Hoodie + Trousers</div>
+      <svg viewBox="0 0 200 300" data-garment>
+        <path class="draw thin" d="M92 40 C92 28, 108 28, 108 40 C108 46, 92 46, 92 40" />
+        <path class="draw" d="M78 52 C70 42, 130 42, 122 52" />
+        <path class="draw thin" d="M86 52 C86 44, 114 44, 114 52" />
+        <path class="draw thin" d="M93 52 C93 72, 88 88, 88 96" />
+        <path class="draw thin" d="M107 52 C107 72, 112 88, 112 96" />
+        <path class="draw" d="M78 52 L45 68 L28 152 L46 156 L56 90" />
+        <path class="draw" d="M122 52 L155 68 L172 152 L154 156 L144 90" />
+        <path class="draw thin" d="M32 156 C30 162, 38 166, 42 156" />
+        <path class="draw thin" d="M168 156 C170 162, 162 166, 158 156" />
+        <path class="draw" d="M56 90 L59 196" />
+        <path class="draw" d="M144 90 L141 196" />
+        <path class="draw" d="M59 196 L141 196 L141 206 L59 206 Z" />
+        <path class="draw thin" d="M73 196 L73 206 M87 196 L87 206 M100 196 L100 206 M113 196 L113 206 M127 196 L127 206" />
+        <path class="draw thin" d="M73 140 L127 140 L132 172 L120 182 L80 182 L68 172 Z" />
+        <path class="draw" d="M59 206 L44 286" />
+        <path class="draw" d="M141 206 L156 286" />
+        <path class="draw" d="M97 222 L99 286" />
+        <path class="draw" d="M103 222 L101 286" />
+        <path class="draw" d="M97 222 C100 216, 100 216, 103 222" />
+        <path class="draw" d="M44 286 L99 286 L99 292 L44 292 Z" />
+        <path class="draw" d="M101 286 L156 286 L156 292 L101 292 Z" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="atelier-grid" style="margin-top: 76px;">
+      <div class="carousel-3d-container reveal">
+        <div class="carousel-3d">
+          
+          <!-- Card 1: Hoodie Pattern -->
+          <div class="blueprint-card" style="transform: rotateY(0deg) translateZ(160px);">
+            <div class="plate-label mono">Fig. 01 — Core Hoodie</div>
+            <div class="plate-label-r mono">French Terry / 420gsm</div>
+            <svg viewBox="0 0 200 250" data-garment>
+              <path class="draw" d="M75 50 C75 15, 125 15, 125 50 Z" />
+              <path class="draw thin" d="M85 50 C85 25, 115 25, 115 50" />
+              <path class="draw thin" d="M92 50 C92 70, 88 85, 88 95" />
+              <path class="draw thin" d="M108 50 C108 70, 112 85, 112 95" />
+              <path class="draw" d="M75 50 L40 65 L20 160 L42 165 L55 90" />
+              <path class="draw" d="M125 50 L160 65 L180 160 L158 165 L145 90" />
+              <path class="draw" d="M55 90 L58 220" />
+              <path class="draw" d="M145 90 L142 220" />
+              <path class="draw" d="M58 220 L142 220 L142 232 L58 232 Z" />
+              <path class="draw thin" d="M72 220 L72 232 M86 220 L86 232 M100 220 L100 232 M114 220 L114 232 M128 220 L128 232" />
+              <path class="draw" d="M20 160 L42 165 L39 175 L17 170 Z" />
+              <path class="draw" d="M180 160 L158 165 L161 175 L183 170 Z" />
+              <path class="draw" d="M75 50 C85 58, 115 58, 125 50" />
+              <path class="draw" d="M72 160 L128 160 L134 195 L120 205 L80 205 L66 195 Z" />
+              <path class="draw thin" d="M80 160 L80 205 M120 160 L120 205" />
+              <path class="draw thin" d="M12 90 L12 232" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M8 90 L16 90 M8 232 L16 232" />
+              <path class="draw thin" d="M58 244 L142 244" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M58 240 L58 248 M142 240 L142 248" />
+            </svg>
+            <div class="blueprint-tag tag-y mono">Length: 72cm</div>
+            <div class="blueprint-tag tag-x mono">Width: 58cm</div>
+          </div>
+
+          <!-- Card 2: Collared Shirt Pattern -->
+          <div class="blueprint-card" style="transform: rotateY(120deg) translateZ(160px);">
+            <div class="plate-label mono">Fig. 02 — Atelier Shirt</div>
+            <div class="plate-label-r mono">Organic Linen / 180gsm</div>
+            <svg viewBox="0 0 200 250" data-garment>
+              <path class="draw" d="M80 40 L100 52 L120 40 M80 40 L100 26 L120 40" />
+              <path class="draw thin" d="M80 40 L100 48 L120 40" />
+              <path class="draw" d="M80 40 L45 52 L25 150 L52 152 L62 80" />
+              <path class="draw" d="M120 40 L155 52 L175 150 L148 152 L138 80" />
+              <path class="draw" d="M25 150 L52 152 L50 159 L23 157 Z" />
+              <path class="draw" d="M175 150 L148 152 L150 159 L177 157 Z" />
+              <path class="draw" d="M62 80 L65 210" />
+              <path class="draw" d="M138 80 L135 210" />
+              <path class="draw" d="M65 210 C80 216, 120 216, 135 210" />
+              <path class="draw thin" d="M100 52 L100 212" />
+              <circle class="draw thin" cx="100" cy="80" r="2" />
+              <circle class="draw thin" cx="100" cy="115" r="2" />
+              <circle class="draw thin" cx="100" cy="150" r="2" />
+              <circle class="draw thin" cx="100" cy="185" r="2" />
+              <path class="draw thin" d="M68 90 L84 90 L84 112 C84 118, 68 118, 68 112 Z" />
+              <path class="draw thin" d="M18 52 L18 210" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M14 52 L22 52 M14 210 L22 210" />
+              <path class="draw thin" d="M65 222 L135 222" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M65 218 L65 226 M135 218 L135 226" />
+            </svg>
+            <div class="blueprint-tag tag-y mono">Length: 76cm</div>
+            <div class="blueprint-tag tag-x mono">Width: 55cm</div>
+          </div>
+
+          <!-- Card 3: Pleated Trouser Pattern -->
+          <div class="blueprint-card" style="transform: rotateY(240deg) translateZ(160px);">
+            <div class="plate-label mono">Fig. 03 — Pleated Pants</div>
+            <div class="plate-label-r mono">Chino Cotton / 310gsm</div>
+            <svg viewBox="0 0 200 250" data-garment>
+              <path class="draw" d="M65 35 L135 35 L135 45 L65 45 Z" />
+              <path class="draw thin" d="M96 45 L96 85 C96 85, 100 88, 100 90" />
+              <path class="draw thin" d="M80 45 L80 75" />
+              <path class="draw thin" d="M120 45 L120 75" />
+              <path class="draw" d="M65 45 L42 220" />
+              <path class="draw" d="M135 45 L158 220" />
+              <path class="draw" d="M96 95 L98 220" />
+              <path class="draw" d="M104 95 L102 220" />
+              <path class="draw" d="M98 95 C100 90, 102 90, 104 95" />
+              <path class="draw" d="M42 220 L98 220 L98 228 L42 228 Z" />
+              <path class="draw" d="M102 220 L158 220 L158 228 L102 228 Z" />
+              <path class="draw thin" d="M65 45 L58 80" />
+              <path class="draw thin" d="M135 45 L142 80" />
+              <path class="draw thin" d="M34 35 L34 220" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M30 35 L38 35 M30 220 L38 220" />
+              <path class="draw thin" d="M42 236 L158 236" style="stroke-dasharray: 2,2;" />
+              <path class="draw thin" d="M42 232 L42 240 M158 232 L158 240" />
+            </svg>
+            <div class="blueprint-tag tag-y mono">Length: 104cm</div>
+            <div class="blueprint-tag tag-x mono">Waist: 82cm</div>
+          </div>
+
+        </div>
+      </div>
+  
+      <div class="stats reveal">
+        <div class="stat" data-spec="[SPEC. 01]"><div class="num">01</div><div class="lbl">Workshop — Hyderabad</div></div>
+        <div class="stat" data-spec="[SPEC. 02]"><div class="num">∞</div><div class="lbl">Lifetime free repairs</div></div>
+        <div class="stat" data-spec="[SPEC. 03]"><div class="num">100%</div><div class="lbl">Natural organic fiber</div></div>
+        <div class="stat" data-spec="[SPEC. 04]"><div class="num">0</div><div class="lbl">Logos or branding</div></div>
+        <div class="stat" data-spec="[SPEC. 05]"><div class="num">48h</div><div class="lbl">Atelier dispatch</div></div>
+        <div class="stat" data-spec="[SPEC. 06]"><div class="num">10</div><div class="lbl">Garments per drop</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-banner">
+  <div class="editorial-content reveal">
+    <div class="mono">Issue 01 — Editorial</div>
+    <h2>Considered cuts.<br>Natural fibers.<br>Made to last.</h2>
+    <a href="#collection" class="btn btn-solid" style="background:var(--paper); color:var(--ink); border-color:var(--paper); margin-top:28px;">Shop the collection</a>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="signup-box reveal">
+      <h2>Join the list</h2>
+      <p>Each drop is small and sells through. Members get first access and the lookbook before anyone else.</p>
+      <div class="signup-form">
+        <input type="email" id="emailInput" placeholder="your@email.com" aria-label="Email address">
+        <button id="joinBtn">Join</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 40 40" class="brand-logo-svg" data-logo-svg>
+        <!-- The Needle (1) -->
+        <path class="draw" d="M28 8 L28 32" />
+        <!-- Needle eye visual cutout -->
+        <path class="draw thin" d="M28 12 L28 16" style="stroke: var(--paper); stroke-width: 1.2;" />
+        <!-- The Thread (9) passing through the needle eye -->
+        <path class="draw" d="M20 32 L20 16 C20 11.5, 12 11.5, 12 16 C12 20.5, 20 20.5, 20 16 L28 16" />
+      </svg>
+    </a>
+    <div class="foot-links">
+      <a href="#collection">Shop</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#">Care</a>
+      <a href="#">Contact</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="copy">© 2026 Nine One · Hyderabad</div>
+  </div>
+</footer>
+
+<!-- SLIDE OVER CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <span class="mono">Shopping Bag (<span id="drawerCount">0</span>)</span>
+    <button class="close-drawer" id="closeDrawer">Close —</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <!-- Dynamic items -->
+  </div>
+  <div class="drawer-footer">
+    <div class="drawer-subtotal">
+      <span>Subtotal</span>
+      <span class="price" id="drawerSubtotal">₹0</span>
+    </div>
+    <button class="btn btn-solid checkout-btn" id="checkoutBtn">Continue to checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Added <b id="toastName">item</b> to bag</div>
+
+<!-- fallback house samples (used only if the live catalogue can't load) -->
+<template id="fallbackTpl">
+  <article class="product fallback">
+    <div class="product-img"><svg viewBox="0 0 200 230" data-garment>
+      <path class="draw" d="M84 30 C92 26 108 26 116 30"/><path class="draw" d="M84 30 L74 46 100 58 100 40"/><path class="draw" d="M116 30 L126 46 100 58 100 40"/><path class="draw" d="M84 30 L38 66 M116 30 L162 66"/><path class="draw" d="M38 66 L30 150 58 152 52 78"/><path class="draw" d="M162 66 L170 150 142 152 148 78"/><path class="draw" d="M38 66 L40 200 160 200 162 66"/><path class="draw thin" d="M100 40 L100 196"/><circle class="draw thin" cx="100" cy="86" r="2.6"/><circle class="draw thin" cx="100" cy="118" r="2.6"/><circle class="draw thin" cx="100" cy="150" r="2.6"/>
+    </svg></div>
+    <div class="product-meta">
+      <span class="cat mono">Shirts</span>
+      <h3>The Overshirt</h3>
+      <div class="product-row"><span class="price">₹4,800</span><button class="add-btn" data-name="The Overshirt" data-price="4800" data-cat="mens-shirts" data-thumb="fallback-shirt">Add +</button></div>
+    </div>
+  </article>
+  <article class="product fallback">
+    <div class="product-img"><svg viewBox="0 0 200 230" data-garment>
+      <path class="draw" d="M78 30 L122 30"/><path class="draw" d="M78 30 L70 48 100 56 100 40"/><path class="draw" d="M122 30 L130 48 100 56 100 40"/><path class="draw" d="M78 30 L42 64 M122 30 L158 64"/><path class="draw" d="M42 64 L32 156 58 158 56 76"/><path class="draw" d="M158 64 L168 156 142 158 144 76"/><path class="draw" d="M42 64 L44 196 156 196 158 64"/><path class="draw thin" d="M100 40 L100 192"/><path class="draw thin" d="M58 96 L88 96 88 128 58 128 Z"/><path class="draw thin" d="M112 96 L142 96 142 128 112 128 Z"/>
+    </svg></div>
+    <div class="product-meta">
+      <span class="cat mono">Outerwear</span>
+      <h3>The Field Jacket</h3>
+      <div class="product-row"><span class="price">₹12,900</span><button class="add-btn" data-name="The Field Jacket" data-price="12900" data-cat="mens-shirts" data-thumb="fallback-jacket">Add +</button></div>
+    </div>
+  </article>
+  <article class="product fallback">
+    <div class="product-img"><svg viewBox="0 0 200 230" data-garment>
+      <path class="draw" d="M78 48 C88 60 112 60 122 48"/><path class="draw" d="M78 48 L72 50 40 74 58 90 74 76"/><path class="draw" d="M122 48 L128 50 160 74 142 90 126 76"/><path class="draw" d="M74 76 L44 196 156 196 126 76"/><path class="draw thin" d="M90 90 C96 100 96 110 90 120 C96 130 96 140 90 150"/><path class="draw thin" d="M110 90 C104 100 104 110 110 120 C104 130 104 140 110 150"/><path class="draw thin" d="M100 88 L100 178"/>
+    </svg></div>
+    <div class="product-meta">
+      <span class="cat mono">Knitwear</span>
+      <h3>The Fisherman Knit</h3>
+      <div class="product-row"><span class="price">₹8,400</span><button class="add-btn" data-name="The Fisherman Knit" data-price="8400" data-cat="mens-shirts" data-thumb="fallback-knit">Add +</button></div>
+    </div>
+  </article>
+</template>
+
+<!-- Mobile Bottom Navigation Bar -->
+<div class="mobile-bottom-nav">
+  <a href="#collection" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span>Shop</span>
+  </a>
+  <a href="#atelier" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Atelier</span>
+  </a>
+  <div class="nav-item" id="mobileBagBtn">
+    <div style="position:relative; display:inline-flex;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="mobile-cart-badge" id="mobileCartBadge">0</span>
+    </div>
+    <span>Bag</span>
+  </div>
+  <a href="#signup" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    <span>Journal</span>
+  </a>
+</div>
+
+<script>
+  // menu toggle
+  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  // journal email signup
+  const joinBtn=document.getElementById('joinBtn'),emailInput=document.getElementById('emailInput');
+  joinBtn.addEventListener('click',()=>{const v=emailInput.value.trim();if(v&&v.includes('@')){joinBtn.textContent='Done ✦';emailInput.value='';emailInput.placeholder='Welcome to the list.';setTimeout(()=>joinBtn.textContent='Join',2000);}else{emailInput.placeholder='Enter a valid email';emailInput.focus();}});
+  emailInput.addEventListener('keydown',e=>{if(e.key==='Enter')joinBtn.click();});
+
+  // variables
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grid=document.getElementById('productGrid');
+  const bagBtn=document.getElementById('bagBtn'), bagBadge=document.getElementById('bagBadge');
+  const cartDrawer=document.getElementById('cartDrawer'), cartOverlay=document.getElementById('cartOverlay'), closeDrawer=document.getElementById('closeDrawer');
+  const drawerItems=document.getElementById('drawerItems'), drawerCount=document.getElementById('drawerCount'), drawerSubtotal=document.getElementById('drawerSubtotal');
+  const toast=document.getElementById('toast'), toastName=document.getElementById('toastName');
+  const checkoutBtn=document.getElementById('checkoutBtn');
+
+  let bagList=[], allProducts=[], toastTimer=null;
+
+  const CATS=['mens-shirts','mens-shoes','mens-watches'];
+  const CAT_LABEL={'mens-shirts':'Shirt','mens-shoes':'Footwear','mens-watches':'Watch'};
+  const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+  // open / close cart drawer
+  const openCart=()=>{cartDrawer.classList.add('open');cartOverlay.classList.add('open');document.body.classList.add('drawer-open');};
+  const closeCart=()=>{cartDrawer.classList.remove('open');cartOverlay.classList.remove('open');document.body.classList.remove('drawer-open');};
+  bagBtn.addEventListener('click',openCart);
+  document.getElementById('mobileHeaderBagBtn').addEventListener('click',openCart);
+  document.getElementById('mobileBagBtn').addEventListener('click',openCart);
+  closeDrawer.addEventListener('click',closeCart);
+  cartOverlay.addEventListener('click',closeCart);
+
+  // skeletons
+  function skeletons(n=6){grid.innerHTML=Array.from({length:n}).map(()=>`<div class="skel"><div class="sk-img"></div><div class="sk-lines"><div></div><div></div><div></div></div></div>`).join('');}
+
+  const MINI_SVGs = {
+    'mens-shirts': `<svg viewBox="0 0 100 120" class="mini-garment" data-garment-mini><path class="draw" d="M40 20 L50 26 L60 20 M40 20 L30 26 L15 65 L28 66 L33 38 L35 100 L65 100 L67 38 L72 66 L85 65 L70 26 L60 20" /><path class="draw thin" d="M50 26 L50 100" /></svg>`,
+    'mens-shoes': `<svg viewBox="0 0 120 100" class="mini-garment" data-garment-mini><path class="draw" d="M35 25 C45 25, 45 35, 45 45 L50 50 L95 62 C105 65, 105 75, 95 78 L20 78 C12 78, 12 70, 15 62 L28 35 Z" /><path class="draw" d="M15 78 L105 78 L103 84 L17 84 Z" /><path class="draw thin" d="M38 42 L46 45 M34 49 L42 52 M30 56 L38 59" /></svg>`,
+    'mens-watches': `<svg viewBox="0 0 100 120" class="mini-garment" data-garment-mini><circle class="draw" cx="50" cy="60" r="22" /><circle class="draw thin" cx="50" cy="60" r="18" /><path class="draw thin" d="M50 60 L50 48 M50 60 L60 66" /><path class="draw" d="M38 38 L38 12 L62 12 L62 38" /><path class="draw" d="M38 82 L38 108 L62 108 L62 82" /><path class="draw thin" d="M72 57 L75 57 L75 63 L72 63 Z" /></svg>`
+  };
+
+  // card layout
+  function card(p){
+    const mini = MINI_SVGs[p.category] || '';
+    return `<article class="product">
+      <div class="product-img">
+        ${mini}
+        <img src="${p.thumbnail}" alt="${p.title}" loading="lazy">
+      </div>
+      <div class="product-meta">
+        <span class="cat mono">${CAT_LABEL[p.category]||'Men'}</span>
+        <h3>${p.title}</h3>
+        <div class="product-row">
+          <span class="price">${inr(p.price*82)}</span>
+          <button class="add-btn" 
+            data-name="${p.title.replace(/"/g,'')}" 
+            data-price="${p.price*82}" 
+            data-thumb="${p.thumbnail}" 
+            data-cat="${p.category}">Add +</button>
+        </div>
+      </div></article>`;
+  }
+
+  // render products list
+  function render(cat){
+    const list=cat==='all'?allProducts:allProducts.filter(p=>p.category===cat);
+    grid.innerHTML=list.length?list.map(card).join(''):`<div class="grid-note">No pieces in this category yet.</div>`;
+    grid.querySelectorAll('.product').forEach(el=>{
+      const svg = el.querySelector('svg[data-garment-mini]');
+      if(svg) {
+        prep(svg);
+        hookHoverRedraw(svg);
+      }
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
+  // render fallbacks
+  function renderFallback(){
+    grid.innerHTML='<div class="grid-note">Live catalogue offline — showing house samples.</div>';
+    const tpl=document.getElementById('fallbackTpl').content.cloneNode(true);
+    grid.appendChild(tpl);
+    grid.querySelectorAll('svg[data-garment]').forEach(svg => {
+      prep(svg);
+      hookHoverRedraw(svg);
+    });
+    grid.querySelectorAll('.product').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+  }
+
+  // fetch live catalogue
+  async function loadProducts(){
+    skeletons();
+    try{
+      const res=await Promise.all(CATS.map(c=>fetch('https://dummyjson.com/products/category/'+c).then(r=>{if(!r.ok)throw new Error();return r.json();})));
+      allProducts=res.flatMap(r=>r.products||[]);
+      if(!allProducts.length)throw new Error();
+      render('all');
+    }catch(e){renderFallback();}
+  }
+
+  // category filter actions
+  document.getElementById('filters').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.dataset.cat);
+  });
+
+  // rebuild drawer html
+  function updateCartDrawer(){
+    const totalQty=bagList.reduce((acc,item)=>acc+item.qty,0);
+    bagBadge.textContent=totalQty;
+    drawerCount.textContent=totalQty;
+    
+    const mHeaderBadge = document.getElementById('mobileHeaderBagBadge');
+    const mBottomBadge = document.getElementById('mobileCartBadge');
+    if(mHeaderBadge) mHeaderBadge.textContent = totalQty;
+    if(mBottomBadge) mBottomBadge.textContent = totalQty;
+    
+    // pulse badge
+    bagBadge.classList.add('pulse');
+    if(mHeaderBadge) mHeaderBadge.classList.add('pulse');
+    if(mBottomBadge) mBottomBadge.classList.add('pulse');
+    setTimeout(()=>{
+      bagBadge.classList.remove('pulse');
+      if(mHeaderBadge) mHeaderBadge.classList.remove('pulse');
+      if(mBottomBadge) mBottomBadge.classList.remove('pulse');
+    },350);
+
+    if(!bagList.length){
+      drawerItems.innerHTML='<div class="mono" style="color:var(--ink-soft);padding:40px 0;text-align:center;">Your bag is empty</div>';
+      drawerSubtotal.textContent=inr(0);
+      return;
+    }
+
+    drawerItems.innerHTML=bagList.map((item,i)=>`
+      <div class="drawer-item">
+        ${item.thumb.startsWith('fallback') ? `
+          <div style="width:64px;height:80px;background:#fff;border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;">
+            <span class="mono" style="font-size:0.45rem;color:var(--ink-soft);">ATELIER</span>
+          </div>
+        ` : `<img src="${item.thumb}" alt="${item.name}">`}
+        <div class="drawer-item-meta">
+          <h4>${item.name}</h4>
+          <span class="price">${inr(item.price)}</span>
+          <div class="drawer-item-qty">
+            <button class="qty-btn" onclick="adjustQty(${i},-1)">-</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="adjustQty(${i},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeCartItem(${i})">Remove</button>
+      </div>
+    `).join('');
+
+    const subtotal = bagList.reduce((acc,item)=>acc+(item.price*item.qty),0);
+    drawerSubtotal.textContent = inr(subtotal);
+  }
+
+  // adjust qty from drawer
+  window.adjustQty=(i,change)=>{
+    bagList[i].qty+=change;
+    if(bagList[i].qty<=0)bagList.splice(i,1);
+    updateCartDrawer();
+  };
+
+  // remove item from drawer
+  window.removeCartItem=(i)=>{
+    bagList.splice(i,1);
+    updateCartDrawer();
+  };
+
+  // checkout actions
+  checkoutBtn.addEventListener('click',()=>{
+    if(!bagList.length)return;
+    checkoutBtn.textContent='Processing...';
+    setTimeout(()=>{
+      bagList=[];
+      updateCartDrawer();
+      closeCart();
+      checkoutBtn.textContent='Continue to checkout';
+      // show order success toast
+      toastName.textContent='Order';
+      toast.placeholder='Order processed successfully.';
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'),2500);
+    },1800);
+  });
+
+  // add to cart click (event delegation)
+  grid.addEventListener('click',e=>{
+    const b=e.target.closest('.add-btn');if(!b)return;
+    
+    const name=b.dataset.name;
+    const price=parseFloat(b.dataset.price);
+    const thumb=b.dataset.thumb;
+    
+    // check if item already exists
+    const existing = bagList.find(x=>x.name===name);
+    if(existing){
+      existing.qty++;
+    } else {
+      bagList.push({name, price, thumb, qty:1});
+    }
+
+    // animate button state
+    b.textContent='Added ✓';b.classList.add('done');
+    setTimeout(()=>{b.textContent='Add +';b.classList.remove('done');},1200);
+
+    // update drawer & slide open
+    updateCartDrawer();
+    setTimeout(openCart,300);
+
+    // show confirmation toast
+    toastName.textContent=name;
+    toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+  });
+
+  // self-drawing garments (hero + fallback)
+  function prep(svg, speed = '1.4s'){
+    svg.querySelectorAll('.draw').forEach(p=>{
+      try{
+        const len=p.getTotalLength();
+        p.style.strokeDasharray=len;
+        p.style.strokeDashoffset=reduceMotion?0:len;
+        p.style.transition=`stroke-dashoffset ${speed} cubic-bezier(.35,0,.25,1)`;
+      }catch(e){}
+    });
+  }
+  function draw(svg,base=0){svg.querySelectorAll('.draw').forEach((p,i)=>{setTimeout(()=>{p.style.strokeDashoffset=0;},base+i*70);});}
+
+  // hook hover listener to redraw garment paths
+  function hookHoverRedraw(svg) {
+    const parent = svg.closest('.hero-figure') || svg.closest('.atelier-figure') || svg.closest('.blueprint-card') || svg.closest('.product');
+    if (!parent) return;
+    parent.addEventListener('mouseenter', () => {
+      if(parent.classList.contains('product') && !parent.classList.contains('revealed')) {
+        prep(svg, '0.8s'); // quicker draw transition on hover
+        requestAnimationFrame(() => {
+          draw(svg, 0);
+        });
+      } else if(!parent.classList.contains('product')) {
+        prep(svg, '0.8s'); // quicker draw transition on hover
+        requestAnimationFrame(() => {
+          draw(svg, 0);
+        });
+      }
+    });
+  }
+
+  const io=new IntersectionObserver(en=>{en.forEach(x=>{
+    if(x.isIntersecting){
+      x.target.classList.add('in');
+      if(x.target.classList.contains('product')){
+        const svg=x.target.querySelector('svg[data-garment-mini]');
+        if(svg){
+          prep(svg, '0.8s');
+          draw(svg, 0);
+          setTimeout(()=>{
+            x.target.classList.add('revealed');
+          }, 1200);
+        } else {
+          x.target.classList.add('revealed');
+        }
+      } else {
+        const svg=x.target.querySelector('svg[data-garment]');
+        if(svg)draw(svg,120);
+      }
+      io.unobserve(x.target);
+    }
+  });},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // prep and bind hover triggers to all garment and logo SVGs in the DOM (Hero + Hoodie specs)
+  document.querySelectorAll('svg[data-garment], svg[data-logo-svg]').forEach(svg => {
+    prep(svg);
+    hookHoverRedraw(svg);
+  });
+
+  // trigger hero mannequin and brand logo drawing animations on load
+  const heroSvg=document.querySelector('.hero-figure svg[data-garment]');
+  window.addEventListener('load',()=>{
+    setTimeout(()=>draw(heroSvg,200),250);
+    document.querySelectorAll('svg[data-logo-svg]').forEach(svg=>setTimeout(()=>draw(svg,0),150));
+  });
+
+  loadProducts();
+</script>
+</body>
+</html>
